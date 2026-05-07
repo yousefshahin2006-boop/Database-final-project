@@ -1,0 +1,31 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <div class="row between">
+    <h2>Passenger #<%= passenger.PASSID %></h2>
+    <div class="row gap">
+      <a class="button" href="/passengers/<%= passenger.PASSID %>/edit">Edit</a>
+      <a class="ghost-link" href="/passengers">Back</a>
+    </div>
+  </div>
+
+  <% if (message) { %>
+    <p class="notice success"><%= message %></p>
+  <% } %>
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <dl class="details">
+    <dt>First Name</dt><dd><%= passenger.FNAME || '-' %></dd>
+    <dt>Last Name</dt><dd><%= passenger.LNAME || '-' %></dd>
+    <dt>Passport Number</dt><dd><%= passenger.PASSPORTNO || '-' %></dd>
+    <dt>Email</dt><dd><%= passenger.EMAIL || '-' %></dd>
+  </dl>
+
+  <form method="POST" action="/passengers/<%= passenger.PASSID %>/delete">
+    <button class="danger" type="submit" onclick="return confirm('Delete passenger <%= passenger.PASSID %>?')">Delete Passenger</button>
+  </form>
+</section>
+
+<%- include('../partials-foot') %>

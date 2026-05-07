@@ -1,0 +1,27 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <h2>Edit Aircraft <%= formData.TAILNUMBER || formData.TailNumber %></h2>
+
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="/aircraft/<%= formData.TAILNUMBER || formData.TailNumber %>/edit" class="form-grid">
+    <label>Tail Number</label>
+    <input type="text" value="<%= formData.TAILNUMBER || formData.TailNumber %>" disabled />
+
+    <label>Model *</label>
+    <input type="text" name="Model" value="<%= formData.MODEL || formData.Model || '' %>" required maxlength="50" />
+
+    <label>Capacity</label>
+    <input type="number" name="Capacity" value="<%= formData.CAPACITY ?? formData.Capacity ?? '' %>" />
+
+    <div class="row gap">
+      <button type="submit">Save Changes</button>
+      <a class="ghost-link" href="/aircraft/<%= formData.TAILNUMBER || formData.TailNumber %>">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials-foot') %>

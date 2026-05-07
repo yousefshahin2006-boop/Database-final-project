@@ -1,0 +1,32 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <div class="row between">
+    <h2>Reservation #<%= reservation.ID %></h2>
+    <div class="row gap">
+      <a class="button" href="/reservations/<%= reservation.ID %>/edit">Edit</a>
+      <a class="ghost-link" href="/reservations">Back</a>
+    </div>
+  </div>
+
+  <% if (message) { %>
+    <p class="notice success"><%= message %></p>
+  <% } %>
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <dl class="details">
+    <dt>Passenger</dt><dd><%= reservation.FNAME %> <%= reservation.LNAME %></dd>
+    <dt>Flight</dt><dd><%= reservation.FLIGHTNO || '-' %></dd>
+    <dt>Seat</dt><dd><%= reservation.SEATNUMBER || '-' %></dd>
+    <dt>Booking Date</dt><dd><%= reservation.BOOKINGDATE ? new Date(reservation.BOOKINGDATE).toISOString().slice(0, 10) : '-' %></dd>
+    <dt>Email</dt><dd><%= reservation.EMAIL || '-' %></dd>
+  </dl>
+
+  <form method="POST" action="/reservations/<%= reservation.ID %>/delete">
+    <button class="danger" type="submit" onclick="return confirm('Delete reservation <%= reservation.ID %>?')">Delete Reservation</button>
+  </form>
+</section>
+
+<%- include('../partials-foot') %>

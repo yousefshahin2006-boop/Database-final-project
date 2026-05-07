@@ -1,0 +1,42 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <h2>Edit Employee #<%= formData.EMPID || formData.EmpID %></h2>
+
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="/employees/<%= formData.EMPID || formData.EmpID %>/edit" class="form-grid">
+    <label>EmpID</label>
+    <input type="number" value="<%= formData.EMPID || formData.EmpID %>" disabled />
+
+    <label>Name *</label>
+    <input type="text" name="Name" value="<%= formData.NAME || formData.Name || '' %>" required maxlength="100" />
+
+    <label>DOB</label>
+    <input type="date" name="DOB" value="<%= (formData.DOB && new Date(formData.DOB).toISOString().slice(0, 10)) || '' %>" />
+
+    <label>Salary</label>
+    <input type="number" step="0.01" name="Salary" value="<%= formData.SALARY ?? formData.Salary ?? '' %>" />
+
+    <label>Start Date</label>
+    <input type="date" name="StartDate" value="<%= (formData.STARTDATE && new Date(formData.STARTDATE).toISOString().slice(0, 10)) || formData.StartDate || '' %>" />
+
+    <label>Supervisor ID</label>
+    <input type="number" name="supervisorId" value="<%= formData.SUPERVISORID ?? formData.supervisorId ?? '' %>" />
+
+    <label>Bonus</label>
+    <input type="number" step="0.01" name="bonus" value="<%= formData.BONUS ?? formData.bonus ?? '' %>" />
+
+    <label>Supervisor Date</label>
+    <input type="date" name="supervDate" value="<%= (formData.SUPERVDATE && new Date(formData.SUPERVDATE).toISOString().slice(0, 10)) || formData.supervDate || '' %>" />
+
+    <div class="row gap">
+      <button type="submit">Save Changes</button>
+      <a class="ghost-link" href="/employees/<%= formData.EMPID || formData.EmpID %>">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials-foot') %>

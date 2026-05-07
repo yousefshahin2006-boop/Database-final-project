@@ -1,0 +1,47 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <h2>Edit Reservation #<%= formData.ID %></h2>
+
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="/reservations/<%= formData.ID %>/edit" class="form-grid">
+    <label>Reservation ID</label>
+    <input type="number" value="<%= formData.ID %>" disabled />
+
+    <label>Passenger *</label>
+    <select name="passengerID" required>
+      <option value="">-- Select Passenger --</option>
+      <% passengers.forEach(function(pass) { %>
+        <option value="<%= pass.PASSID %>" <%= formData.PASSENGERID == pass.PASSID ? 'selected' : '' %>>
+          <%= pass.PASSID %> - <%= pass.FNAME %> <%= pass.LNAME %>
+        </option>
+      <% }) %>
+    </select>
+
+    <label>Flight *</label>
+    <select name="FlightNo" required>
+      <option value="">-- Select Flight --</option>
+      <% flights.forEach(function(flight) { %>
+        <option value="<%= flight.FLIGHTNO %>" <%= (formData.FLIGHTNO || formData.FlightNo) === flight.FLIGHTNO ? 'selected' : '' %>>
+          <%= flight.FLIGHTNO %>
+        </option>
+      <% }) %>
+    </select>
+
+    <label>Seat Number</label>
+    <input type="text" name="seatNumber" value="<%= formData.SEATNUMBER || formData.seatNumber || '' %>" maxlength="10" />
+
+    <label>Booking Date</label>
+    <input type="date" name="bookingDate" value="<%= (formData.BOOKINGDATE || formData.bookingDate || '').toString().slice(0, 10) %>" />
+
+    <div class="row gap">
+      <button type="submit">Save Changes</button>
+      <a class="ghost-link" href="/reservations/<%= formData.ID %>">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials-foot') %>

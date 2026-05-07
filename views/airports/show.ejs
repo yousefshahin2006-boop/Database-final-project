@@ -1,0 +1,30 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <div class="row between">
+    <h2>Airport <%= airport.AIRPORTCODE %></h2>
+    <div class="row gap">
+      <a class="button" href="/airports/<%= airport.AIRPORTCODE %>/edit">Edit</a>
+      <a class="ghost-link" href="/airports">Back</a>
+    </div>
+  </div>
+
+  <% if (message) { %>
+    <p class="notice success"><%= message %></p>
+  <% } %>
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <dl class="details">
+    <dt>Code</dt><dd><%= airport.AIRPORTCODE || '-' %></dd>
+    <dt>City</dt><dd><%= airport.CITY || '-' %></dd>
+    <dt>Country</dt><dd><%= airport.COUNTRY || '-' %></dd>
+  </dl>
+
+  <form method="POST" action="/airports/<%= airport.AIRPORTCODE %>/delete">
+    <button class="danger" type="submit" onclick="return confirm('Delete airport <%= airport.AIRPORTCODE %>?')">Delete Airport</button>
+  </form>
+</section>
+
+<%- include('../partials-foot') %>

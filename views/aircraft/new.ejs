@@ -1,0 +1,27 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <h2>Add Aircraft</h2>
+
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="/aircraft" class="form-grid">
+    <label>Tail Number *</label>
+    <input type="text" name="TailNumber" value="<%= formData.TailNumber || '' %>" required maxlength="20" />
+
+    <label>Model *</label>
+    <input type="text" name="Model" value="<%= formData.Model || '' %>" required maxlength="50" />
+
+    <label>Capacity</label>
+    <input type="number" name="Capacity" value="<%= formData.Capacity || '' %>" />
+
+    <div class="row gap">
+      <button type="submit">Create</button>
+      <a class="ghost-link" href="/aircraft">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials-foot') %>

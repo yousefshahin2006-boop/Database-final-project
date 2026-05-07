@@ -1,0 +1,35 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <div class="row between">
+    <h2>Employee #<%= employee.EMPID %></h2>
+    <div class="row gap">
+      <a class="button" href="/employees/<%= employee.EMPID %>/edit">Edit</a>
+      <a class="ghost-link" href="/employees">Back</a>
+    </div>
+  </div>
+
+  <% if (message) { %>
+    <p class="notice success"><%= message %></p>
+  <% } %>
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <dl class="details">
+    <dt>Name</dt><dd><%= employee.NAME || '-' %></dd>
+    <dt>DOB</dt><dd><%= employee.DOB ? new Date(employee.DOB).toISOString().slice(0, 10) : '-' %></dd>
+    <dt>Salary</dt><dd><%= employee.SALARY == null ? '-' : employee.SALARY %></dd>
+    <dt>Start Date</dt><dd><%= employee.STARTDATE ? new Date(employee.STARTDATE).toISOString().slice(0, 10) : '-' %></dd>
+    <dt>Supervisor ID</dt><dd><%= employee.SUPERVISORID == null ? '-' : employee.SUPERVISORID %></dd>
+    <dt>Supervisor Name</dt><dd><%= employee.SUPERVISORNAME || '-' %></dd>
+    <dt>Bonus</dt><dd><%= employee.BONUS == null ? '-' : employee.BONUS %></dd>
+    <dt>Supervisor Date</dt><dd><%= employee.SUPERVDATE ? new Date(employee.SUPERVDATE).toISOString().slice(0, 10) : '-' %></dd>
+  </dl>
+
+  <form method="POST" action="/employees/<%= employee.EMPID %>/delete">
+    <button class="danger" type="submit" onclick="return confirm('Delete employee <%= employee.EMPID %>?')">Delete Employee</button>
+  </form>
+</section>
+
+<%- include('../partials-foot') %>

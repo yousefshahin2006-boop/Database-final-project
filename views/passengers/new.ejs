@@ -1,0 +1,33 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <h2>Add Passenger</h2>
+
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="/passengers" class="form-grid">
+    <label>Passenger ID *</label>
+    <input type="number" name="passId" value="<%= formData.passId || '' %>" required />
+
+    <label>First Name *</label>
+    <input type="text" name="fname" value="<%= formData.fname || '' %>" required maxlength="50" />
+
+    <label>Last Name *</label>
+    <input type="text" name="lname" value="<%= formData.lname || '' %>" required maxlength="50" />
+
+    <label>Passport Number</label>
+    <input type="text" name="passportNo" value="<%= formData.passportNo || '' %>" maxlength="50" />
+
+    <label>Email</label>
+    <input type="email" name="email" value="<%= formData.email || '' %>" maxlength="100" />
+
+    <div class="row gap">
+      <button type="submit">Create</button>
+      <a class="ghost-link" href="/passengers">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials-foot') %>

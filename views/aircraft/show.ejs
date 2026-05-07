@@ -1,0 +1,30 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <div class="row between">
+    <h2>Aircraft <%= plane.TAILNUMBER || plane.TailNumber %></h2>
+    <div class="row gap">
+      <a class="button" href="/aircraft/<%= plane.TAILNUMBER || plane.TailNumber %>/edit">Edit</a>
+      <a class="ghost-link" href="/aircraft">Back</a>
+    </div>
+  </div>
+
+  <% if (message) { %>
+    <p class="notice success"><%= message %></p>
+  <% } %>
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <dl class="details">
+    <dt>Tail Number</dt><dd><%= plane.TAILNUMBER || '-' %></dd>
+    <dt>Model</dt><dd><%= plane.MODEL || '-' %></dd>
+    <dt>Capacity</dt><dd><%= plane.CAPACITY || '-' %></dd>
+  </dl>
+
+  <form method="POST" action="/aircraft/<%= plane.TAILNUMBER %>/delete">
+    <button class="danger" type="submit" onclick="return confirm('Delete aircraft <%= plane.TAILNUMBER %>?')">Delete Aircraft</button>
+  </form>
+</section>
+
+<%- include('../partials-foot') %>

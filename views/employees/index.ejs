@@ -1,0 +1,61 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <div class="row between">
+    <h2>Employees</h2>
+    <a class="button" href="/employees/new">New Employee</a>
+  </div>
+
+  <form method="GET" action="/employees" class="row search-row">
+    <input type="text" name="search" placeholder="Search by ID or Name" value="<%= search %>" />
+    <button type="submit">Search</button>
+    <a href="/employees" class="ghost-link">Reset</a>
+  </form>
+
+  <% if (message) { %>
+    <p class="notice success"><%= message %></p>
+  <% } %>
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>EmpID</th>
+          <th>Name</th>
+          <th>Salary</th>
+          <th>Start Date</th>
+          <th>Supervisor</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (!employees.length) { %>
+          <tr>
+            <td colspan="6" class="empty">No employees found.</td>
+          </tr>
+        <% } %>
+        <% employees.forEach(function(emp) { %>
+          <tr>
+            <td><%= emp.EMPID %></td>
+            <td><%= emp.NAME || '-' %></td>
+            <td><%= emp.SALARY == null ? '-' : emp.SALARY %></td>
+            <td><%= emp.STARTDATE ? new Date(emp.STARTDATE).toISOString().slice(0, 10) : '-' %></td>
+            <td><%= emp.SUPERVISORID == null ? '-' : emp.SUPERVISORID %></td>
+            <td class="actions">
+              <a href="/employees/<%= emp.EMPID %>">View</a>
+              <a href="/employees/<%= emp.EMPID %>/edit">Edit</a>
+              <form method="POST" action="/employees/<%= emp.EMPID %>/delete" class="inline">
+                <button type="submit" onclick="return confirm('Delete employee <%= emp.EMPID %>?')">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('../partials-foot') %>

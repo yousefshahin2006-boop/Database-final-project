@@ -1,0 +1,27 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <h2>Add Airport</h2>
+
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="/airports" class="form-grid">
+    <label>Airport Code *</label>
+    <input type="text" name="AirportCode" value="<%= formData.AirportCode || '' %>" required maxlength="10" />
+
+    <label>City *</label>
+    <input type="text" name="city" value="<%= formData.city || '' %>" required maxlength="100" />
+
+    <label>Country *</label>
+    <input type="text" name="country" value="<%= formData.country || '' %>" required maxlength="100" />
+
+    <div class="row gap">
+      <button type="submit">Create</button>
+      <a class="ghost-link" href="/airports">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials-foot') %>

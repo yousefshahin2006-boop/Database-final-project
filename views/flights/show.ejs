@@ -1,0 +1,33 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <div class="row between">
+    <h2>Flight <%= flight.FLIGHTNO %></h2>
+    <div class="row gap">
+      <a class="button" href="/flights/<%= flight.FLIGHTNO %>/edit">Edit</a>
+      <a class="ghost-link" href="/flights">Back</a>
+    </div>
+  </div>
+
+  <% if (message) { %>
+    <p class="notice success"><%= message %></p>
+  <% } %>
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <dl class="details">
+    <dt>Aircraft</dt><dd><%= flight.TAILNUMBER || '-' %> (<%= flight.MODEL || 'N/A' %>)</dd>
+    <dt>Capacity</dt><dd><%= flight.CAPACITY || '-' %></dd>
+    <dt>Departure</dt><dd><%= flight.DEPARTURE ? new Date(flight.DEPARTURE).toISOString().slice(0, 16).replace('T', ' ') : '-' %></dd>
+    <dt>Arrival</dt><dd><%= flight.ARRIVAL ? new Date(flight.ARRIVAL).toISOString().slice(0, 16).replace('T', ' ') : '-' %></dd>
+    <dt>Airport</dt><dd><%= flight.AIRPORTCODE || '-' %></dd>
+    <dt>Gate</dt><dd><%= flight.GATENO || '-' %></dd>
+  </dl>
+
+  <form method="POST" action="/flights/<%= flight.FLIGHTNO %>/delete">
+    <button class="danger" type="submit" onclick="return confirm('Delete flight <%= flight.FLIGHTNO %>?')">Delete Flight</button>
+  </form>
+</section>
+
+<%- include('../partials-foot') %>

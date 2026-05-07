@@ -1,0 +1,51 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <div class="row between">
+    <h2>Aircraft</h2>
+    <a class="button" href="/aircraft/new">New Aircraft</a>
+  </div>
+
+  <% if (message) { %>
+    <p class="notice success"><%= message %></p>
+  <% } %>
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tail Number</th>
+          <th>Model</th>
+          <th>Capacity</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (!aircraft.length) { %>
+          <tr>
+            <td colspan="4" class="empty">No aircraft found.</td>
+          </tr>
+        <% } %>
+        <% aircraft.forEach(function(plane) { %>
+          <tr>
+            <td><%= plane.TAILNUMBER %></td>
+            <td><%= plane.MODEL || '-' %></td>
+            <td><%= plane.CAPACITY || '-' %></td>
+            <td class="actions">
+              <a href="/aircraft/<%= plane.TAILNUMBER %>">View</a>
+              <a href="/aircraft/<%= plane.TAILNUMBER %>/edit">Edit</a>
+              <form method="POST" action="/aircraft/<%= plane.TAILNUMBER %>/delete" class="inline">
+                <button type="submit" onclick="return confirm('Delete aircraft <%= plane.TAILNUMBER %>?')">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('../partials-foot') %>

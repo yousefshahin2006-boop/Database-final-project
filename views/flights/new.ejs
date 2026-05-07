@@ -1,0 +1,50 @@
+<%- include('../partials-head') %>
+
+<section class="card">
+  <h2>Add Flight</h2>
+
+  <% if (error) { %>
+    <p class="notice error"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="/flights" class="form-grid">
+    <label>Flight Number *</label>
+    <input type="text" name="FlightNo" value="<%= formData.FlightNo || '' %>" required maxlength="20" />
+
+    <label>Aircraft *</label>
+    <select name="TailNumber" required>
+      <option value="">-- Select Aircraft --</option>
+      <% aircraft.forEach(function(plane) { %>
+        <option value="<%= plane.TAILNUMBER %>" <%= formData.TailNumber === plane.TAILNUMBER ? 'selected' : '' %>>
+          <%= plane.TAILNUMBER %> - <%= plane.MODEL %>
+        </option>
+      <% }) %>
+    </select>
+
+    <label>Departure (YYYY-MM-DD HH:MM)</label>
+    <input type="text" name="Departure" value="<%= formData.Departure || '' %>" placeholder="2026-05-07 10:30" />
+
+    <label>Arrival (YYYY-MM-DD HH:MM)</label>
+    <input type="text" name="Arrival" value="<%= formData.Arrival || '' %>" placeholder="2026-05-07 14:30" />
+
+    <label>Airport</label>
+    <select name="AirportCode">
+      <option value="">-- Select Airport --</option>
+      <% airports.forEach(function(apt) { %>
+        <option value="<%= apt.AIRPORTCODE %>" <%= formData.AirportCode === apt.AIRPORTCODE ? 'selected' : '' %>>
+          <%= apt.AIRPORTCODE %> - <%= apt.CITY %>
+        </option>
+      <% }) %>
+    </select>
+
+    <label>Gate Number</label>
+    <input type="text" name="gateno" value="<%= formData.gateno || '' %>" maxlength="10" />
+
+    <div class="row gap">
+      <button type="submit">Create</button>
+      <a class="ghost-link" href="/flights">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials-foot') %>
